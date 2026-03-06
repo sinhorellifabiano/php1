@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <title>Alterando um Atributo</title>
+    </head>
+<body>
+    <script>
+        function trocaImagem() {
+            var elemento = document.getElementById("myimage");
+            if(elemento.src.match("bulbon")){ 
+                elemento.src="imgs/pic_bulboff.gif";
+            }else{
+                elemento.src="imgs/pic_bulbon.gif";
+            }
+        }
+        </script>
+
+    <p>
+        <img id="myimage" onclick="trocaImagem()" src="imgs/pic_bulboff.gif" width=100 height=180>
+    </p>
+    
+    <p>Clique na lâmpada para ligar / des ligar a luz</p>
+</body>
+</html>
+
+

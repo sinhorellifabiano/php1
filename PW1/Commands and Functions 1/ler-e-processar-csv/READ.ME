@@ -1,0 +1,65 @@
+Exemplo de Arquivo CSV (dados.csv):
+Nome,Idade,Cidade
+João Silva,25,São Paulo
+Maria Souza,30,Rio de Janeiro
+Carlos Almeida,22,Belo Horizonte
+Ana Oliveira,28,Salvador
+
+Explicação do Formato:
+Cabeçalho (Opcional, mas Recomendado):
+A primeira linha do arquivo contém os nomes das colunas (cabeçalho). No exemplo acima, as colunas são Nome, Idade e Cidade.
+O cabeçalho é útil para identificar o significado dos dados nas colunas.
+
+Dados:
+Cada linha subsequente contém os valores correspondentes às colunas.
+Os valores são separados por vírgulas (,).
+
+Por exemplo:
+João Silva,25,São Paulo representa uma pessoa chamada "João Silva", com 25 anos, que mora em "São Paulo".
+Delimitadores:
+O delimitador padrão é a vírgula (,), mas pode ser alterado dependendo do caso (por exemplo, ponto-e-vírgula ; ou tabulação \t). No script fornecido, o delimitador padrão é a vírgula.
+Caracteres Especiais:
+Se algum valor contiver vírgulas ou caracteres especiais (como aspas), ele deve ser envolvido por aspas duplas ("). 
+
+Por exemplo:
+
+Nome,Idade,Cidade
+"Silva, João",25,"São Paulo, SP"
+
+Nesse caso, o PHP interpretará "Silva, João" como um único valor, mesmo que contenha uma vírgula.
+
+Como Criar o Arquivo CSV:
+Você pode criar o arquivo CSV usando qualquer editor de texto (como o Bloco de Notas no Windows ou o TextEdit no macOS) ou uma planilha eletrônica (como o Microsoft Excel ou Google Sheets):
+
+Usando um Editor de Texto:
+Abra um editor de texto.
+Insira os dados conforme o formato descrito acima.
+Salve o arquivo com a extensão .csv. Por exemplo, salve como dados.csv.
+Usando uma Planilha Eletrônica:
+Abra o Excel ou Google Sheets.
+Insira os dados em células, organizando-os em colunas e linhas.
+Salve/exporte o arquivo como CSV (geralmente há uma opção "Salvar como" ou "Exportar").
+
+Resultado do Script com o Exemplo de CSV:
+Se o arquivo dados.csv tiver o conteúdo abaixo:
+Nome,Idade,Cidade
+João Silva,25,São Paulo
+Maria Souza,30,Rio de Janeiro
+Carlos Almeida,22,Belo Horizonte
+Ana Oliveira,28,Salvador
+
+O script PHP gerará a seguinte saída no navegador:
+Nome | Idade | Cidade<br>
+João Silva | 25 | São Paulo<br>
+Maria Souza | 30 | Rio de Janeiro<br>
+Carlos Almeida | 22 | Belo Horizonte<br>
+Ana Oliveira | 28 | Salvador<br>
+
+Considerações Finais:
+Certifique-se de que o arquivo dados.csv esteja no mesmo diretório do script PHP ou forneça o caminho correto para o arquivo no comando fopen().
+Se o arquivo usar um delimitador diferente (como ponto-e-vírgula ;), você precisará ajustar o script para especificar o delimitador correto na função fgetcsv().
+
+Por exemplo:
+while (($linha = fgetcsv($arquivo, 1000, ";")) !== false) {
+    // Processar a linha
+}
